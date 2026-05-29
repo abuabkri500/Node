@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+      .todo-container {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        width: 350px;
+        text-align: center;
+      }
+      .todo {
+        margin-bottom: 15px;
+        text-align: left;
+        display: flex;
+        gap: 2.5vh;
+        flex-direction: column;
+      }
+      .todo label {
+        display: block;
+        margin-bottom: 5px;
+        color: #555;
+        font-weight: bold;
+      }
+      .todo input[type="text"] {
+        width: calc(100% - 20px);
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 16px;
+      }
+      .todo input[type="text"]:focus {
+        border-color: #28a745;
+        outline: none;
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+      }
+      .display {
+        background-color: #28a745;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 16px;
+        width: 100%;
+        transition: background-color 0.3s ease;
+      }
+      .display:hover {
+        background-color: #218838;
+      }
+      .output {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 20px;
+      }
+      .displays {
+        background-color: #218838;
+        color: white;
+        padding: 10px;
+        font-weight: bold;
+        border: 0;
+        border-radius: 1.5vh;
+      }
+      .todo-item {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 6px;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .buttons {
+        display: flex;
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="todo-container">
+      <form class="todo" action="/todo" method="POST">
+        <label for="input">Input values:</label>
+        <input name="firstValue" type="text" required />
+        <input name="secondValue" type="text" required />
+        <button class="display" type="submit">Display</button>
+      </form>
+
+      <div class="output">
+        <% todo.forEach((element) => { %>
+          <div class="todo-item">
+            <div><strong><%= element.firstValue %></strong></div>
+            <div><%= element.secondValue %></div>
+            <div class="buttons">
+              <form action="/todo/delete/<%= element._id %>" method="POST">
+                <button class="displays">Delete</button>
+              </form>
+              <form action="/todo/edit/<%= element._id %>" method="GET">
+                <button class="displays">Edit</button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </body>
+</html>
